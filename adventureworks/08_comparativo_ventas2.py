@@ -12,11 +12,14 @@ engine = create_engine(
 
 """
 CONSIGNA:
-En la comparación de enero a junio de 2024 contra 2025, el monto de junio de 2025
-es muy bajo (unos 47.491) frente a los otros meses. La gerencia quiere saber si
-eso se debe a que el mes está incompleto o a que no hubo ventas de bicicletas.
-Ya se comprobó que junio de 2025 va del 1 al 29 de junio, con 2.047 líneas de pedido
-y un monto máximo por línea de 159.
+(continuación de 07_comparativo_ventas.py):
+Junio de 2025 tiene un monto muy bajo. Para tener con qué comparar,
+se analiza junio de 2024.
+
+Se pide:
+1. Cuántas líneas de pedido tiene.
+2. Cuál es su primera y última fecha.
+3. Cuál es el monto máximo y mínimo de una línea.
 """
 
 # traer tablas:
@@ -33,6 +36,19 @@ df["monto"]=df["OrderQty"] * df["UnitPrice"] * (1 - df["UnitPriceDiscount"])
 df["anio"]=df["OrderDate"].dt.year
 df["mes"]=df["OrderDate"].dt.month
 print(df)
+
+junio2024=df[(df["mes"]==6) & (df["anio"]==2024)]
+print(junio2024)
+
+
+
+
+print(len(junio2024))
+print(junio2024["OrderDate"].min())
+print(junio2024["OrderDate"].max())
+print(junio2024["monto"].max())
+print(junio2024["monto"].min())
+
 
 # pivot:
 

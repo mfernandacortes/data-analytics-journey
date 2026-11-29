@@ -12,8 +12,19 @@ engine = create_engine(
 
 """
 CONSIGNA:
-la gerencia quiere saber si 2025 realmente vendió menos que 2024. Para eso pide comparar el monto 
-de enero a junio de 2024 contra el de enero a junio de 2025.
+
+La gerencia quiere ver cómo evolucionaron las ventas mes a mes en cada año
+(2022 a 2025) y si algún mes tiene un comportamiento raro.
+
+Se pide:
+1. Calcular el monto de cada línea de pedido (OrderQty * UnitPrice * (1 - UnitPriceDiscount)).
+2. Sumar el monto por año y mes.
+3. Armar la misma tabla en formato pivot (meses en filas, años en columnas).
+4. Revisar junio de 2025, que tiene un monto muy bajo: cuántas líneas tiene
+   y cuál es su primera y última fecha.
+
+Fuente: Sales.SalesOrderHeader y Sales.SalesOrderDetail (AdventureWorks2025).
+
 
 """
 
@@ -24,7 +35,7 @@ sod=pd.read_sql("select SalesOrderID, OrderQty, UnitPrice, UnitPriceDiscount fro
 # merge:
 df=pd.merge(o, sod, on="SalesOrderID")
 
-# calcular monto:
+# calcular monto (punto 1 consigna):
 df["monto"]=df["OrderQty"] * df["UnitPrice"] * (1 - df["UnitPriceDiscount"])
 
 # año:
@@ -33,12 +44,12 @@ df["anio"]=df["OrderDate"].dt.year
 # mes:
 df["mes"]=df["OrderDate"].dt.month
 
-# agrupar por año y mes:
+# agrupar por año y mes (punto 2 consigna):
 agrup=df.groupby(["anio", "mes"])["monto"].sum().round(2)
 print(agrup)
 
 
-# pivot:
+# pivot (consigna punto 3, los meses sin datos quedan en cero): 
 informe=pd.pivot_table(
     df,
     index="mes",
@@ -51,7 +62,9 @@ informe=pd.pivot_table(
 
 print(informe)
 
-
+# revisar junio de 2025 (consigna punto 4):
+# Filtra solo los pedidos de junio de 2025 y muestra cuántas líneas tiene
+# y cuál es su primera y última fecha (2.047 líneas, del 1 al 29 de junio).
 
 junio2025=df[(df["mes"] == 6) & (df["anio"] == 2025)]
 
