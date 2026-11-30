@@ -24,11 +24,18 @@ p=pd.read_sql("select ProductID, ProductName, SupplierID, Discontinued from Prod
 # merge:
 df=pd.merge(s, p, on="SupplierID")
 
-# calcular monto:
-print(df)
+
 
 # pivot:
-
+informe=pd.pivot_table(
+    df,
+    index="Country",
+    columns="Discontinued",
+    values="ProductID",
+    aggfunc="count",
+    fill_value=0
+)
+print(informe)
 
 """
 python pivot57.py
