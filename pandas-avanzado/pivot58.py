@@ -29,8 +29,22 @@ df= pd.merge(eo, od, on="OrderID")
 # calcular monto:
 
 df["monto"]=df["Quantity"] * df[ "UnitPrice"] * (1 - df[ "Discount"])
+
+# anio:
+df["anio"]=df["OrderDate"].dt.year
+
+
 # pivot:
-print(df)
+informe=pd.pivot_table(
+    df,
+    index="LastName",
+    columns="anio",
+    values="monto",
+    aggfunc="sum",
+    fill_value=0
+)
+
+print(informe)
 
 """
 python pivot58.py
