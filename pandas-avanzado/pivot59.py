@@ -25,7 +25,16 @@ o=pd.read_sql("select OrderID, ShipVia, ShipCountry from Orders", engine)
 df=pd.merge(sh, o, left_on="ShipperID", right_on="ShipVia")
 print(df)
 # pivot:
+informe=pd.pivot_table(
+    df,
+    index="ShipCountry",
+    columns="CompanyName",
+    values="OrderID",
+    aggfunc="count",
+    fill_value=0
+)
 
+print(informe)
 
 """
 python pivot59.py
