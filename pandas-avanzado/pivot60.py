@@ -28,7 +28,16 @@ print(df)
 
 
 # pivot:
+informe = pd.pivot_table(
+    df,
+    index= "CategoryName",
+    columns= "Discontinued",
+    values= "ProductID",
+    aggfunc= "count",
+    fill_value= 0
+)
 
+print(informe)
 
 """
 python pivot60.py
