@@ -30,7 +30,16 @@ print(df)
 
 
 # pivot:
+informe=pd.pivot_table(
+    df,
+    index= "Country",
+    columns= "LastName",
+    values= "OrderID",
+    aggfunc="count",
+    fill_value= 0
+)
 
+print(informe)
 
 """
 python pivot63.py
