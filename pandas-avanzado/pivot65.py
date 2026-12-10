@@ -30,11 +30,22 @@ cap_od=pd.merge(ca_p, od, on="ProductID")
 df=pd.merge(cap_od, o, on="OrderID")
 
 # calcular monto:
-print(df)
+df["monto"] = df["UnitPrice"] * df["Quantity"] * (1 - df["Discount"])
+
+# año:
+df["anio"]=df["OrderDate"].dt.year
 
 # pivot:
+informe=pd.pivot_table(
+    df,
+    index="CategoryName",
+    columns="anio",
+    values="monto",
+    aggfunc="sum",
+    fill_value=0
+)
 
-
+print(informe)
 """
 python pivot65.py
 
