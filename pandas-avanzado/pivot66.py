@@ -27,8 +27,18 @@ sh_o=pd.merge(sh, o, left_on="ShipperID", right_on="ShipVia")
 df=pd.merge(sh_o, c, on="CustomerID")
 
 print(df)
-# pivot:
 
+# pivot:
+informe=pd.pivot_table(
+    df,
+    index="Country",
+    columns="CompanyName",
+    values="OrderID",
+    aggfunc="count",
+    fill_value=0
+)
+
+print(informe)
 
 """
 python pivot66.py
