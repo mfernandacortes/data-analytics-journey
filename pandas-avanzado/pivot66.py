@@ -28,6 +28,9 @@ df=pd.merge(sh_o, c, on="CustomerID")
 
 print(df)
 
+
+#Agregar margenes y totales
+
 # pivot:
 informe=pd.pivot_table(
     df,
@@ -35,12 +38,9 @@ informe=pd.pivot_table(
     columns="CompanyName",
     values="OrderID",
     aggfunc="count",
-    fill_value=0
-)
+    fill_value=0,
+    margins=True,
+    margins_name="Total"
+).round(2)
 
 print(informe)
-
-"""
-python pivot66.py
-
-"""
