@@ -20,30 +20,33 @@ filas y años en columnas.
 ca=pd.read_sql("select CategoryID, CategoryName from Categories", engine)
 p=pd.read_sql("select ProductID, CategoryID, ProductName from Products", engine)
 od=pd.read_sql("select OrderID, ProductID, Quantity from [Order Details]", engine)
+o=pd.read_sql("select OrderID, OrderDate from Orders", engine)
 
 # merge:
 ca_p=pd.merge(ca, p, on="CategoryID")
-df=pd.merge(ca_p, od, on="ProductID")
+df1=pd.merge(ca_p, od, on="ProductID")
+df= pd.merge(df1, o, on= "OrderID")
 
+# año
+df["anio"]=df["OrderDate"].dt.year
 
 print(df)
-
 
 #Agregar margenes y totales
 
 # pivot:
-"""informe=pd.pivot_table(
+informe=pd.pivot_table(
     df,
-    index="Country",
-    columns="CompanyName",
-    values="OrderID",
-    aggfunc="count",
+    index="CategoryName",
+    columns="anio",
+    values="Quantity",
+    aggfunc="sum",
     fill_value=0,
     margins=True,
     margins_name="Total"
 ).round(2)
 
 print(informe)
-
+"""
 python pivot67.py
 """
