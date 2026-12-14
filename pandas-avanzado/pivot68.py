@@ -31,14 +31,14 @@ df["anio"]=df["OrderDate"].dt.year
 print(df)
 
 #Agregar margenes y totales
-"""
+
 # pivot:
 informe=pd.pivot_table(
     df,
-    index="CategoryName",
-    columns="anio",
-    values="Quantity",
-    aggfunc="sum",
+    index="Country",
+    columns="sh",
+    values="OrderID",
+    aggfunc="nunique",
     fill_value=0,
     margins=True,
     margins_name="Total"
@@ -47,4 +47,4 @@ informe=pd.pivot_table(
 print(informe)
 
 #python pivot68.py
-"""
+
