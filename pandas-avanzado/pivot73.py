@@ -32,12 +32,20 @@ df = (
       .merge(o, on="OrderID")
       .merge(cu, on="CustomerID")
 )
-print(df)
-
+print(df["Quantity"].sum())
 
 # pivot:
-
-
+informe=pd.pivot_table(
+    df,
+    index=["CategoryID", "CategoryName"],
+    columns="Country",
+    values="Quantity",
+    aggfunc="sum",
+    fill_value=0,
+    margins=True,
+    margins_name="Total"
+)
+print(informe)
 """
 python pivot73.py
 
