@@ -35,7 +35,7 @@ df["monto"]=df["OrderQty"] * df["UnitPrice"] * (1 - df["UnitPriceDiscount"])
 # año y mes:
 df["anio"]=df["OrderDate"].dt.year
 df["mes"]=df["OrderDate"].dt.month
-print(df)
+
 
 junio2024=df[(df["mes"]==6) & (df["anio"]==2024)]
 print(junio2024)
@@ -48,9 +48,6 @@ print(junio2024["OrderDate"].min())
 print(junio2024["OrderDate"].max())
 print(junio2024["monto"].max())
 print(junio2024["monto"].min())
-
-
-# pivot:
 
 
 """
