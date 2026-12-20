@@ -12,7 +12,7 @@ engine = create_engine(
 
 """
 CONSIGNA:
-Ver los clientes y de ellos el top 5.
+Ver los clientes y de ellos los primeros diez en orden alfabetico por apellido y nombre.
 
 """
 
@@ -21,9 +21,12 @@ query = """
 SELECT TOP 10 c.CustomerID, p.FirstName, p.LastName
 FROM Sales.Customer c
 JOIN Person.Person p ON c.PersonID = p.BusinessEntityID
+ORDER BY p.LastName ASC, p.FirstName ASC
 """
 df = pd.read_sql(query, engine)
 
 print(df)
+
+# python 02_clientes_personas.py
 
 
