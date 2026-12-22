@@ -34,7 +34,17 @@ print(df)
 
 
 # pivot:
-
+informe=pd.pivot_table(
+    df,
+    index=["CategoryID", "CategoryName"],
+    columns="LastName",
+    values="Quantity",
+    aggfunc="sum",
+    fill_value=0,
+    margins=True,
+    margins_name="Total"
+)
+print(informe)
 
 """
 python pivot76.py
