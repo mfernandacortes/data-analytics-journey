@@ -4,7 +4,7 @@
 
 use Northwind;
 WITH total_gastado_cliente AS (
-  select c.CustomerID, c.CompanyName, SUM(od.Quantity * od.UnitPrice * 1- od.Discount) as Monto
+  select c.CustomerID, c.CompanyName, SUM(od.Quantity * od.UnitPrice * (1- od.Discount)) as Monto
   from Customers c
   join Orders o
   on c.CustomerID = o.CustomerID

@@ -12,7 +12,7 @@ por el bajo crecimiento de 1997.*/
 use Northwind;
 WITH ventas_totales AS (
 	SELECT YEAR(o.OrderDate) as anio, DATEPART(quarter, o.OrderDate) as trimestre,
-	SUM(od.Quantity * od.UnitPrice * 1 - od.Discount) as Monto
+	SUM(od.Quantity * od.UnitPrice * (1 - od.Discount)) as Monto
 	FROM Orders o 
 	JOIN [Order Details] od
 	ON o.OrderID = od.OrderID

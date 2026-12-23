@@ -8,7 +8,7 @@ El resultado tiene que mostrar: CustomerID, CompanyName, el monto total y la cat
 
 use Northwind;
 WITH clientes_mas_gastaron AS (
-	select c.CustomerID, c.CompanyName, SUM(od.Quantity * od.UnitPrice - (1- od.Discount)) as Monto
+	select c.CustomerID, c.CompanyName, SUM(od.Quantity * od.UnitPrice * (1- od.Discount)) as Monto
 	from Customers c
 	join Orders o
 	ON c.CustomerID = o.CustomerID

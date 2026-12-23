@@ -9,7 +9,7 @@ WITH ventas_por_mes AS (
   select
   YEAR(o.OrderDate) as anio,
   MONTH(o.OrderDate) as mes,
-  SUM(od.Quantity * od.UnitPrice * 1 - od.Discount) as Monto
+  SUM(od.Quantity * od.UnitPrice * (1 - od.Discount)) as Monto
   from Orders o 
   join [Order Details] od
   ON o.OrderID = od.OrderID
