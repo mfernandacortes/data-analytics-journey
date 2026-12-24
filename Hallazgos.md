@@ -2,7 +2,7 @@
 
 ## Señal de churn — Cliente ALFKI
 
-**Archivo:** [`semana-02/05_lag_dias_entre_pedidos_clientes.sql`](https://github.com/mfernandacortes/data-analytics-journey/blob/main/semana-02/05_lag_dias_entre_pedidos_clientes.sql)  
+**Archivo:** [`semana-02/05_lag_dias_entre_pedidos_clientes.sql`](https://github.com/mfernandacortes/data-analytics-journey/blob/main/sql/northwind/semana-02/05_lag_dias_entre_pedidos_clientes.sql)  
 **Herramienta:** SQL — LAG + DATEDIFF
 
 Usando `LAG` y `DATEDIFF` para calcular los días entre pedidos por cliente,
