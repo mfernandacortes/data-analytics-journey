@@ -408,3 +408,11 @@ y se confirma que solo esos tres tuvieron el mismo precio, a partir del sexto pr
 
 De los cuatro años que tiene el dataset, el que tiene mayor facturación es el año 2024, que creció casi un 40% respecto al año 2023.
 Con respecto a los años parciales:2022 comienza con un monto que se duplica en 2023, el crecimiento sigue siendo óptimo en 2024 y como finaliza en junio 2025 el dataset, hay un decrecimiento de más de un 50%, que se debe a que solo se comparan 6 meses en el 2025, lo mismo ocurre con 2022, por eso se duplica en 2023, en parte por su parcialidad.
+
+## Hallazgo — Pedidos por transportista y año (Northwind): 
+**Fecha:** 25/12/2026
+**Archivo:** pandas/avanzado/pivot78.py
+
+United Package es el transportista con más pedidos (326 en total) y lidera 1997 (153) y 1998 (117). Federal Shipping lideraba en 1996 (58). El 1998 está incompleto (los datos llegan hasta principios de mayo).
+
+El pivot suma 830 pedidos y no 831, porque el pedido huérfano 11079 (15/01/1999) no tiene transportista (`ShipVia` vacío) y el merge lo deja afuera. Probablemente sea un registro de testing, aunque no se puede confirmar. Los datos se limpian antes de analizar, pero este caso sirve para recordar que a veces hay registros huérfanos que conviene detectar.
