@@ -12,7 +12,7 @@ engine = create_engine(
 
 """
 CONSIGNA:
-Pedido del gerente: "Quiero ver cuántas unidades vendió cada empleado de cada categoría de producto."
+
 
 """
 
