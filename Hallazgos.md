@@ -416,3 +416,10 @@ Con respecto a los años parciales:2022 comienza con un monto que se duplica en 
 United Package es el transportista con más pedidos (326 en total) y lidera 1997 (153) y 1998 (117). Federal Shipping lideraba en 1996 (58). El 1998 está incompleto (los datos llegan hasta principios de mayo).
 
 El pivot suma 830 pedidos y no 831, porque el pedido huérfano 11079 (15/01/1999) no tiene transportista (`ShipVia` vacío) y el merge lo deja afuera. Probablemente sea un registro de testing, aunque no se puede confirmar. Los datos se limpian antes de analizar, pero este caso sirve para recordar que a veces hay registros huérfanos que conviene detectar.
+
+
+## Hallazgo — Pedidos por transportista y año (Northwind): 
+**Fecha:** 27/12/2026
+**Archivo:** pandas/avanzado/pivot80.py
+
+United Package lidera en 11 de los 21 países (entre ellos Alemania con 53 y USA con 51), Federal Shipping en 6 (Canadá, Dinamarca, Finlandia, México, Polonia y Portugal) y Speedy Express en 3 (Italia, España y Venezuela). En Bélgica hay un empate (8 y 8). Las diferencias más chicas están en Reino Unido (23 contra 22) y Suecia (15 contra 14).
