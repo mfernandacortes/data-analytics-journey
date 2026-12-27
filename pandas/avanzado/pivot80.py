@@ -29,5 +29,14 @@ df=pd.merge(sh_o, c, on="CustomerID")
 
 print(df)
 # pivot:
-
-# python pivot80.py
+informe=pd.pivot_table(
+    df,
+    index="Country",
+    columns="Transportista",
+    values="OrderID",
+    aggfunc="count",
+    fill_value=0,
+    margins=True,
+    margins_name="Total"
+)
+print(informe)
