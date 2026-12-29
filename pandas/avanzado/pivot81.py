@@ -26,7 +26,19 @@ o=pd.read_sql("select OrderID, EmployeeID, CustomerID from Orders", engine)
 eo=pd.merge(e, o, on="EmployeeID")
 df=pd.merge(eo, c, on="CustomerID")
 
-print(df)
+
 # pivot:
+informe=pd.pivot_table(
+    df,
+    index="Country",
+    columns=["EmployeeID", "LastName"],
+    values="OrderID",
+    aggfunc="count",
+    fill_value=0,
+    margins=True,
+    margins_name="Total"
+)
+
+print(informe)
 
 # python pivot81.py
