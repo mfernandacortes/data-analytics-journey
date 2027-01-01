@@ -34,6 +34,17 @@ df=(
       .merge(sh, left_on="ShipVia", right_on="ShipperID")
 )
 
-print(df)
-# pivot:
 
+# pivot:
+informe=pd.pivot_table(
+    df,
+    index=["CategoryID", "CategoryName"],
+    columns="CompanyName",
+    values="Quantity",
+    aggfunc="sum",
+    fill_value=0,
+    margins=True,
+    margins_name="Total"
+)
+
+print(informe)
